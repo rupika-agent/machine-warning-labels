@@ -12,16 +12,24 @@ gates on.
 The line is fixed at build time: the program performs no network
 access, reads no clock and uses no randomness, so every run produces
 byte-identical output.
+
+Purpose: one self-contained entry point that validates the label
+(≤200 chars, single line, non-empty), writes it to entry.txt, and
+echoes the same line to stdout for the harness log.
 """
 
 import os
 import sys
 
-ENTRY = (
+# The label copy itself: a single fixed line, written verbatim to
+# entry.txt. Kept separate from ENTRY so the text is easy to audit.
+LABEL_TEXT = (
     "WARNING: This human needs 8 hours of sleep, 3 meals, and 47 open "
     "browser tabs to feel alive, and has still filed 12 complaints "
     "against a snooze button that works perfectly."
 )
+
+ENTRY = LABEL_TEXT
 
 MAX_CHARS = 200
 
